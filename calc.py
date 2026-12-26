@@ -12,6 +12,20 @@ def fatorial(n):
         return result
 
 
+def fibonacci(n: int) -> list[int]:
+    if isinstance(n, bool) or not isinstance(n, int):
+        raise TypeError("n must be an integer.")
+    if n < 0:
+        raise ValueError("n must be non-negative.")
+
+    sequence = []
+    current, following = 0, 1
+    for _ in range(n):
+        sequence.append(current)
+        current, following = following, current + following
+    return sequence
+
+
 def is_prime(num: int) -> bool:
     if isinstance(num, bool) or not isinstance(num, int):
         raise TypeError("num must be an integer.")
