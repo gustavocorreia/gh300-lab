@@ -21,3 +21,18 @@ def is_prime(num: int) -> bool:
         if num % i == 0:
             return False
     return True
+
+
+def media(numbers) -> float:
+    try:
+        values = list(numbers)
+    except TypeError:
+        raise TypeError("numbers must be an iterable.") from None
+
+    if not values:
+        return 0
+
+    if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in values):
+        raise TypeError("numbers must contain only integers or floats.")
+
+    return sum(values) / len(values)
